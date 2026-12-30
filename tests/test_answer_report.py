@@ -30,6 +30,10 @@ from src.metrics import Estimate, bootstrap
 from src.retrieval_report import DOCS_DIR
 
 EVAL_DIR = RESULTS_DIR.parent / "eval"
+# The reports in docs/ are private, so a copy from GitHub does not have them.
+if not (DOCS_DIR / REPORT).exists():
+    pytest.skip("the report in docs/ is private and not in this copy", allow_module_level=True)
+
 TEXT = (DOCS_DIR / REPORT).read_text(encoding="utf-8")
 SETUPS = {title: setup for setup, title in TITLES.items()}
 NUMBER = re.compile(r"[+-]?\d+(?:\.\d+)?")

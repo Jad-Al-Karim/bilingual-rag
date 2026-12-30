@@ -13,6 +13,10 @@ from src.metrics import Estimate, bootstrap
 from src.retrieval_report import CHANGES, CHART, DOCS_DIR, REPORT, SEEN, Gap, clear_gaps, load_report, make_chart, setup_title
 
 CONFIGS_DIR = RESULTS_DIR.parent / "configs"
+# The reports in docs/ are private, so a copy from GitHub does not have them.
+if not all((DOCS_DIR / name).exists() for name in (REPORT, CHART)):
+    pytest.skip("the report in docs/ is private and not in this copy", allow_module_level=True)
+
 TEXT = (DOCS_DIR / REPORT).read_text(encoding="utf-8")
 FOLDERS = {"old": QUESTION_SETS["test"][1], "new": QUESTION_SETS["new"][1]}
 CONFIGS = {setup_title(config): config for config in [*SETUPS, *CHANGES]}

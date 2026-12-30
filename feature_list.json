@@ -1,0 +1,487 @@
+[
+  {
+    "id": "S01",
+    "phase": "1 clean text",
+    "description": "Basic extraction: TXT and PDF (PyMuPDF) behind one extractor interface",
+    "acceptance_criteria": [
+      "All 15 files in data/raw are read through the same Extractor protocol; an unsupported file type raises a clear error",
+      "The report lists pages, characters and suspicious pages for every file; TXT counts as one page",
+      "Pages that are empty, very short, or have jumbled numbers or letters are flagged; tests cover each kind",
+      "The blank first pages of the bachelor and PhD PDFs are flagged, and so is the 'األ' for 'الأ' letter error in the PDFs",
+      "data/raw is unchanged"
+    ],
+    "verify_command": "python -m src.extract && python -m pytest tests/test_extract.py",
+    "dependencies": [],
+    "owner": "agent",
+    "status": "complete",
+    "notes": "All 3 PDFs contain text, although sources.csv says OCR. TXT files contain zero-width characters."
+  },
+  {
+    "id": "S02",
+    "phase": "1 clean text",
+    "description": "Arabic OCR as a second extractor, and the Unicode normalization choice",
+    "acceptance_criteria": [
+      "Tesseract runs with 'ara' behind the same Extractor protocol",
+      "OCR and PyMuPDF are compared on varied real pages, and the choice per document or page is saved in a config",
+      "NFKC, NFC and no normalization are compared with before/after examples from our text",
+      "decisions.md records both choices with this evidence",
+      "docs/extraction-review.md has 10 varied pages or passages from both PDF and TXT files, each with file, page or article number, extracted text, what to check, and a line 'Reviewed: no'"
+    ],
+    "verify_command": "python -m pytest tests/test_ocr.py tests/test_normalize.py",
+    "dependencies": [
+      "S01"
+    ],
+    "owner": "agent",
+    "status": "complete",
+    "notes": "Needs Tesseract with Arabic data, which is not installed yet."
+  },
+  {
+    "id": "H1",
+    "phase": "1 clean text",
+    "description": "Compare the 10 pages or passages with the originals and write down every error",
+    "acceptance_criteria": [
+      "Each of the 10 was compared with its original document or web page",
+      "Every error is written in docs/extraction-review.md",
+      "Each 'Reviewed: no' was changed to 'Reviewed: yes'"
+    ],
+    "verify_command": "python scripts/check_human_task.py H1",
+    "dependencies": [
+      "S02"
+    ],
+    "owner": "human",
+    "status": "complete",
+    "notes": "For TXT passages, the owner needs to open the original web page. sources.csv has no URLs yet. The owner reviewed all 10 passages; on 2026-12-27 the owner told the agent to enter the final confirmation for them."
+  },
+  {
+    "id": "S03",
+    "phase": "1 clean text",
+    "description": "Fix the reviewed errors and freeze the clean text",
+    "acceptance_criteria": [
+      "Every error noted in H1 is fixed or listed with a reason",
+      "The other documents were searched for the same types of error, and the counts are reported",
+      "data/clean has one UTF-8 .txt per document (15) and a checksum for each",
+      "A test fails if any clean file changes, is missing or is added",
+      "build-log.md explains why the text must be frozen"
+    ],
+    "verify_command": "python -m pytest tests/test_frozen_text.py",
+    "dependencies": [
+      "H1"
+    ],
+    "owner": "agent",
+    "status": "complete",
+    "notes": ""
+  },
+  {
+    "id": "S04",
+    "phase": "2 working pipeline",
+    "description": "Sentence-aware chunking with exact positions and article numbers",
+    "acceptance_criteria": [
+      "Sizes 128, 256 and 480 work with no overlap, counted with the BGE-M3 tokenizer; no chunk exceeds its limit",
+      "text[start:end] == chunk_text for every chunk of all 15 documents at all 3 sizes",
+      "Sentences longer than the limit are split without losing text",
+      "Each chunk stores doc_id, start, end and every article number or heading it covers, or an empty list"
+    ],
+    "verify_command": "python -m pytest tests/test_chunk.py",
+    "dependencies": [
+      "S03"
+    ],
+    "owner": "agent",
+    "status": "complete",
+    "notes": ""
+  },
+  {
+    "id": "S05",
+    "phase": "2 working pipeline",
+    "description": "Config loading, embedding and Chroma indexing",
+    "acceptance_criteria": [
+      "src/config.py loads one YAML config, prints it, and rejects missing or unknown fields",
+      "There is one collection per embedding model and chunk size",
+      "Required prefixes or instructions come from each model's official card, with the link in decisions.md",
+      "BGE-M3 at 256 tokens is indexed; the collection count equals the chunk count, and re-indexing adds no duplicates",
+      "Indexing time on this machine is reported, with a Colab option if it is too slow"
+    ],
+    "verify_command": "python -m pytest tests/test_config.py tests/test_index.py",
+    "dependencies": [
+      "S04"
+    ],
+    "owner": "agent",
+    "status": "complete",
+    "notes": "config.py is in architecture.md but no session named it, so it is here. Machine: RTX 3050 6 GB, 16 GB RAM."
+  },
+  {
+    "id": "S06",
+    "phase": "2 working pipeline",
+    "description": "Dense retrieval",
+    "acceptance_criteria": [
+      "The Retriever protocol returns chunks in rank order with score, doc_id, start, end and articles",
+      "The top 5 are shown for 2 Arabic and 3 English questions on the real index",
+      "Wrong results are named in build-log.md"
+    ],
+    "verify_command": "python -m pytest tests/test_retrieve.py",
+    "dependencies": [
+      "S05"
+    ],
+    "owner": "agent",
+    "status": "complete",
+    "notes": ""
+  },
+  {
+    "id": "S07",
+    "phase": "2 working pipeline",
+    "description": "Answers with citations or a fixed 'not found' reply",
+    "acceptance_criteria": [
+      "pipeline.answer(question, config) returns the answer, citations, retrieved chunks and latency",
+      "Every citation points to a chunk that was in the prompt",
+      "Real Arabic and English questions are answered with a citation, and an unrelated one gets the fixed reply",
+      "The model version is fixed in the config, temperature is 0 if supported, and a repeated question comes from the disk cache",
+      "The API key is read only from .env and never appears in logs or cache files"
+    ],
+    "verify_command": "python -m pytest tests/test_generate.py tests/test_pipeline.py",
+    "dependencies": [
+      "S06"
+    ],
+    "owner": "agent",
+    "status": "complete",
+    "notes": "Waiting for the owner: generator provider, model and API key."
+  },
+  {
+    "id": "S08",
+    "phase": "2 working pipeline",
+    "description": "Test set tools: drafts, converter and checks",
+    "acceptance_criteria": [
+      "eval/questions_draft.csv and eval/tuning_draft.csv exist with id, question, language, answerable, reference answer, doc_id and exact evidence text",
+      "A question can list more than one accepted evidence passage",
+      "src/build_test_set.py writes JSONL with evidence text and positions, and reports missing or repeated evidence",
+      "With --check it exits with an error unless there are 24 Arabic, 16 English and 10 unanswerable test questions, plus 10 tuning questions",
+      "Tests use made-up examples only, and filling instructions are written"
+    ],
+    "verify_command": "python -m pytest tests/test_build_test_set.py",
+    "dependencies": [
+      "S03"
+    ],
+    "owner": "agent",
+    "status": "complete",
+    "notes": "The real questions are written by the owner in H2."
+  },
+  {
+    "id": "H2",
+    "phase": "2 working pipeline",
+    "description": "Write 50 test questions and 10 separate tuning questions",
+    "acceptance_criteria": [
+      "The questions were drafted with AI help, and I reviewed all of them",
+      "Evidence is copied from the frozen text in data/clean",
+      "No tuning question repeats a test question",
+      "The script reports no errors"
+    ],
+    "verify_command": "python -m src.build_test_set --check",
+    "dependencies": [
+      "S08"
+    ],
+    "owner": "human",
+    "status": "complete",
+    "notes": "An AI tool helped to write the questions. On 2026-12-27 the owner said that they reviewed them, and the agent entered the confirmation for them. See docs/decisions.md."
+  },
+  {
+    "id": "S09",
+    "phase": "3 retrieval experiments",
+    "description": "Retrieval metrics and bootstrap confidence intervals",
+    "acceptance_criteria": [
+      "Hit-rate at 1,500 tokens, hit-rate@5, MRR and latency are implemented",
+      "A hit needs at least 80% of one accepted evidence passage; any listed passage counts",
+      "Results match a tiny example worked out by hand in the test comments",
+      "Bootstrap intervals use a fixed seed and are repeatable"
+    ],
+    "verify_command": "python -m pytest tests/test_metrics.py",
+    "dependencies": [
+      "S08"
+    ],
+    "owner": "agent",
+    "status": "complete",
+    "notes": ""
+  },
+  {
+    "id": "S10",
+    "phase": "3 retrieval experiments",
+    "description": "Experiment runner: one YAML config gives one results row",
+    "acceptance_criteria": [
+      "python -m src.evaluate --config <file> writes one summary row and one line per question",
+      "Results are also broken down by language pair",
+      "BGE-M3 at 256 tokens runs on the 40 answerable questions",
+      "Running it twice gives the same quality scores and does not duplicate the row"
+    ],
+    "verify_command": "python -m pytest tests/test_evaluate.py",
+    "dependencies": [
+      "S06",
+      "S09",
+      "H2"
+    ],
+    "owner": "agent",
+    "status": "complete",
+    "notes": ""
+  },
+  {
+    "id": "S11",
+    "phase": "3 retrieval experiments",
+    "description": "Experiment A: 3 embedding models x 3 chunk sizes",
+    "acceptance_criteria": [
+      "There are 9 configs and 9 results rows, one for each model and size",
+      "Each row has confidence intervals and results by language pair",
+      "All 9 use the same questions and frozen text",
+      "The write-up names no winner when the gap is small compared with the uncertainty"
+    ],
+    "verify_command": "python -m pytest tests/test_experiment_a.py",
+    "dependencies": [
+      "S10"
+    ],
+    "owner": "agent",
+    "status": "complete",
+    "notes": "Models: BGE-M3, multilingual-e5-large, Qwen3-Embedding-0.6B."
+  },
+  {
+    "id": "S12",
+    "phase": "3 retrieval experiments",
+    "description": "BM25 combined with dense retrieval using RRF",
+    "acceptance_criteria": [
+      "Letter normalization and diacritic removal apply to BM25 only; the stored text is unchanged",
+      "RRF matches an example worked out by hand",
+      "The hybrid setup has its own results row, with each language pair reported",
+      "Questions that improved and got worse are listed"
+    ],
+    "verify_command": "python -m pytest tests/test_bm25.py tests/test_hybrid.py",
+    "dependencies": [
+      "S11"
+    ],
+    "owner": "agent",
+    "status": "complete",
+    "notes": "English questions share few words with Arabic text, so BM25 may not help them, or may hurt."
+  },
+  {
+    "id": "S13",
+    "phase": "3 retrieval experiments",
+    "description": "Reranker (bge-reranker-v2-m3) behind an interface",
+    "acceptance_criteria": [
+      "Reranking works on top of dense search through one Reranker protocol",
+      "Reranked dense search has its own results rows, for the old and for the new questions",
+      "The quality change and added latency are reported against the same setup without reranking"
+    ],
+    "verify_command": "python -m pytest tests/test_rerank.py",
+    "dependencies": [
+      "S12"
+    ],
+    "owner": "agent",
+    "status": "complete",
+    "notes": "The owner limited S13 to dense search on 2026-12-27, before any run, because hybrid search was worse on the new questions. Settings and rule: docs/progress.md."
+  },
+  {
+    "id": "S14",
+    "phase": "3 retrieval experiments",
+    "description": "Splitting by article (المادة)",
+    "acceptance_criteria": [
+      "Chunks start at المادة headings; a reference to an article inside a sentence does not start a new one",
+      "Long articles are split by sentence, and text[start:end] == chunk_text for every chunk of all 15 documents",
+      "It has its own results row, compared with the best setup so far"
+    ],
+    "verify_command": "python -m pytest tests/test_article_chunk.py",
+    "dependencies": [
+      "S13"
+    ],
+    "owner": "agent",
+    "status": "complete",
+    "notes": "Heading formats vary: 'المادة (1):', 'المادة ( 1 ):-', 'المادة 1:', 'المادَّة ( 1 ):-'."
+  },
+  {
+    "id": "S15",
+    "phase": "3 retrieval experiments",
+    "description": "Retrieval report and best setup",
+    "acceptance_criteria": [
+      "docs/retrieval-results.md has the tables, one chart, results by language pair and the recommended setup",
+      "A test checks that every number in its tables matches results/",
+      "It says what the confidence intervals do and do not let us claim",
+      "configs/best.yaml loads and matches the recommendation"
+    ],
+    "verify_command": "python -m pytest tests/test_retrieval_report.py",
+    "dependencies": [
+      "S14"
+    ],
+    "owner": "agent",
+    "status": "complete",
+    "notes": ""
+  },
+  {
+    "id": "H3",
+    "phase": "3 retrieval experiments",
+    "description": "Understand the retrieval choice and add a judge API key",
+    "acceptance_criteria": [
+      "I can explain the chosen setup without reading the report",
+      "The judge key in .env is from a different provider than the generator"
+    ],
+    "verify_command": "python scripts/check_human_task.py H3",
+    "dependencies": [
+      "S15"
+    ],
+    "owner": "human",
+    "status": "complete",
+    "notes": ""
+  },
+  {
+    "id": "S16",
+    "phase": "4 answers, app and release",
+    "description": "Experiment C: answers from 4 setups",
+    "acceptance_criteria": [
+      "The prompt was improved using only the 10 tuning questions, then frozen with a checksum",
+      "All 50 test questions are answered by the best setup, the worst, the best with reranker, and the LLM with no retrieval (200 answers)",
+      "Correct refusals, wrong refusals and latency are saved for each setup"
+    ],
+    "verify_command": "python -m pytest tests/test_experiment_c.py",
+    "dependencies": [
+      "S07",
+      "S15"
+    ],
+    "owner": "agent",
+    "status": "complete",
+    "notes": "If the best setup already has the reranker, ask the owner for a replacement."
+  },
+  {
+    "id": "S17",
+    "phase": "4 answers, app and release",
+    "description": "LLM judge for faithfulness and correctness",
+    "acceptance_criteria": [
+      "The judge splits answers into claims, marks each supported or not, and scores correctness",
+      "The no-retrieval setup is scored on correctness only",
+      "It is tested on the tuning questions, then judges all S16 answers with caching",
+      "eval/human_labels.csv has 30 varied answers with evidence, instructions and empty human_faithfulness and human_correctness columns",
+      "No judge score appears in that file, the logs or the chat"
+    ],
+    "verify_command": "python -m pytest tests/test_judge.py",
+    "dependencies": [
+      "S16",
+      "H3"
+    ],
+    "owner": "agent",
+    "status": "complete",
+    "notes": "Waiting for the owner: judge provider and model."
+  },
+  {
+    "id": "H4",
+    "phase": "4 answers, app and release",
+    "description": "Label the 30 answers before seeing any judge score",
+    "acceptance_criteria": [
+      "All 30 answers have both labels",
+      "I had not seen any judge score when I labelled them"
+    ],
+    "verify_command": "python scripts/check_human_task.py H4",
+    "dependencies": [
+      "S17"
+    ],
+    "owner": "human",
+    "status": "complete",
+    "notes": ""
+  },
+  {
+    "id": "S18",
+    "phase": "4 answers, app and release",
+    "description": "Judge agreement and answer results",
+    "acceptance_criteria": [
+      "Raw agreement, Cohen's kappa and every disagreement are reported",
+      "The human labels are unchanged",
+      "docs/answer-results.md has faithfulness, correctness, refusals, latency and confidence intervals, and a test checks its numbers against results/",
+      "Weak agreement is stated plainly"
+    ],
+    "verify_command": "python -m pytest tests/test_agreement.py tests/test_answer_report.py",
+    "dependencies": [
+      "H4"
+    ],
+    "owner": "agent",
+    "status": "complete",
+    "notes": ""
+  },
+  {
+    "id": "S19",
+    "phase": "4 answers, app and release",
+    "description": "Streamlit app",
+    "acceptance_criteria": [
+      "app.py uses the same pipeline.answer() as the evaluation",
+      "It shows the answer, source article and retrieved text, with Arabic displayed right to left",
+      "Empty questions and API errors show a clear message instead of a crash",
+      "It was tested in a real browser, or the owner has a checklist"
+    ],
+    "verify_command": "python -m pytest tests/test_app.py",
+    "dependencies": [
+      "S07",
+      "S15"
+    ],
+    "owner": "agent",
+    "status": "complete",
+    "notes": ""
+  },
+  {
+    "id": "S20",
+    "phase": "4 answers, app and release",
+    "description": "Deployment preparation",
+    "acceptance_criteria": [
+      "The host's current memory limit (with link) and the app's measured memory use are in decisions.md",
+      "The choice between a local model and a hosted API is recorded with reasons",
+      "A usage limit protects the API key, and a test proves it",
+      "docs/deployment.md has the steps that need the owner's account and an empty 'Public link:' line"
+    ],
+    "verify_command": "python -m pytest tests/test_usage_limit.py tests/test_deployment.py",
+    "dependencies": [
+      "S19"
+    ],
+    "owner": "agent",
+    "status": "not_started",
+    "notes": "Waiting for the owner: where to deploy."
+  },
+  {
+    "id": "H5",
+    "phase": "4 answers, app and release",
+    "description": "Deploy the app and test it on a phone",
+    "acceptance_criteria": [
+      "The public address is on the 'Public link:' line in docs/deployment.md",
+      "The link works on my phone, without my login, for an Arabic and an English question"
+    ],
+    "verify_command": "python scripts/check_human_task.py H5",
+    "dependencies": [
+      "S20"
+    ],
+    "owner": "human",
+    "status": "not_started",
+    "notes": ""
+  },
+  {
+    "id": "S21",
+    "phase": "4 answers, app and release",
+    "description": "README and failure analysis",
+    "acceptance_criteria": [
+      "README.md follows the order in project-plan.md",
+      "A test checks every reported number against results/",
+      "It has one chart, 5 to 8 real failures with question IDs and causes, the public link and the limitations"
+    ],
+    "verify_command": "python -m pytest tests/test_readme.py",
+    "dependencies": [
+      "S18",
+      "H5"
+    ],
+    "owner": "agent",
+    "status": "not_started",
+    "notes": ""
+  },
+  {
+    "id": "S22",
+    "phase": "4 answers, app and release",
+    "description": "Final check from a fresh clone",
+    "acceptance_criteria": [
+      "A fresh clone in a new folder reproduces one results row by following only the README",
+      "Every README number matches results/",
+      "docs/interview-guide.md answers likely questions from our own decisions and results",
+      "The CV bullet has real numbers and no brackets left"
+    ],
+    "verify_command": "python -m pytest",
+    "dependencies": [
+      "S21"
+    ],
+    "owner": "agent",
+    "status": "not_started",
+    "notes": "The verify command runs the full test suite. The fresh clone output must also be shown."
+  }
+]

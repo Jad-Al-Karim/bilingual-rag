@@ -1,0 +1,61 @@
+file,page,chosen,numbers,numbers_found,words,words_found,numbers_only_in_pymupdf,numbers_only_in_ocr
+bachelor_degree_2017_ar.pdf,1,ocr,0,0,0,0,,
+bachelor_degree_2017_ar.pdf,2,ocr,17,15,59,53,2017 3,٠2017 2
+bachelor_degree_2017_ar.pdf,3,ocr,18,14,54,50,15 60 3201099 3201100,9015 9060 9 0
+bachelor_degree_2017_ar.pdf,4,ocr,19,12,53,52,3202099 3202100 1932099 50 50 75 74,9 9 0 0 9050 9075 9074 9650
+bachelor_degree_2017_ar.pdf,5,pymupdf,42,18,13,12,2220100 3 3 3 3400100 3400101 3400102 3400103 3400104 3400105 0400101 3400107 2300101 2300102 3400108 1000102 0300102 1100100 0400102 7201000 1600101 2200103 1600100 1900101,22010 232000 300101 320102 2100103 3201014 3015 2201 7 230 22101 31 20102 098 2 2 110102 22102 100100 8 20002 701000 1 1 1 1 1 00601 20103 00000 5 5
+bachelor_degree_2017_ar.pdf,6,ocr,13,8,47,46,1900101 2000100 3400106 60 15,17 ١ 220100 2306 9660 0 2 9015
+bachelor_degree_2017_ar.pdf,7,ocr,12,9,72,64,60 1 2,060 22
+bachelor_degree_2017_ar.pdf,8,ocr,5,3,88,86,10 11,
+bachelor_degree_2017_ar.pdf,9,ocr,15,15,69,65,,0 0 2
+bachelor_degree_2017_ar.pdf,10,ocr,10,10,40,32,,1
+bachelor_degree_2017_ar.pdf,11,ocr,11,2,80,75,90 60 120 180 15 15 15 20 25,060 0 1 9015 9015 9015 9020 9025
+bachelor_degree_2017_ar.pdf,12,ocr,6,6,77,73,,90 0 2 1
+bachelor_degree_2017_ar.pdf,13,ocr,15,7,63,45,5 30 30 30 20 50 16 40,1 6 9630 9020 650 19 9030 9030 96040
+bachelor_degree_2017_ar.pdf,14,ocr,3,3,108,97,,5 5 5 3 ١ 2 ٠ 0 7 301 25
+bachelor_degree_2017_ar.pdf,15,ocr,4,4,84,73,,
+bachelor_degree_2017_ar.pdf,16,pymupdf,38,21,24,22,3 3 3 75 75 75 75 2 2 2 2 1 1 65 00 64 50,5 5 35 215 15 0 0
+bachelor_degree_2017_ar.pdf,17,ocr,8,8,62,59,,2
+bachelor_degree_2017_ar.pdf,18,ocr,20,20,98,89,,2 3
+bachelor_degree_2017_ar.pdf,19,ocr,4,4,72,64,,20
+bachelor_degree_2017_ar.pdf,20,ocr,10,10,103,96,,3 02
+bachelor_degree_2017_ar.pdf,21,ocr,13,13,63,62,,16 50 ٠
+bachelor_degree_2017_ar.pdf,22,ocr,10,9,92,77,15,9015
+bachelor_degree_2017_ar.pdf,23,ocr,6,5,81,75,8,2 2 5
+bachelor_degree_2017_ar.pdf,24,ocr,9,3,67,64,60 60 14 68 70 50,١ 9 060 249 068 9070 9060 9050
+bachelor_degree_2017_ar.pdf,25,ocr,5,4,66,61,50,9050 ١
+bachelor_degree_2017_ar.pdf,26,ocr,14,13,78,73,60,0 2 76 5 060
+bachelor_degree_2017_ar.pdf,27,ocr,13,11,72,66,60 50,9 060 9050
+bachelor_degree_2017_ar.pdf,28,ocr,6,6,93,88,,1
+bachelor_degree_2017_ar.pdf,29,ocr,11,11,86,74,,١
+bachelor_degree_2017_ar.pdf,30,ocr,121,121,77,77,,1 3 3 0000101 0 000101 0160 61056
+bachelor_degree_2017_ar.pdf,31,ocr,0,0,0,0,,
+master_degree_2012_ar.pdf,1,ocr,20,19,59,53,1,11
+master_degree_2012_ar.pdf,2,ocr,16,16,100,99,,0
+master_degree_2012_ar.pdf,3,ocr,18,16,100,97,50 25,9 050 9025
+master_degree_2012_ar.pdf,4,ocr,9,7,106,105,25 2,9025 0 22
+master_degree_2012_ar.pdf,5,ocr,8,8,53,50,,2
+master_degree_2012_ar.pdf,6,ocr,15,15,60,59,,2 2 0
+master_degree_2012_ar.pdf,7,ocr,27,27,91,90,,
+master_degree_2012_ar.pdf,8,ocr,25,21,77,71,3 2 75 75,205 5 5
+master_degree_2012_ar.pdf,9,ocr,25,19,64,59,3 3 00 60 40 65,5 0 460 740
+master_degree_2012_ar.pdf,10,ocr,11,9,102,97,5 1,6
+master_degree_2012_ar.pdf,11,ocr,18,16,128,127,20 6,720
+master_degree_2012_ar.pdf,12,ocr,12,10,100,97,15 16,215 19
+master_degree_2012_ar.pdf,13,ocr,24,23,127,126,7,22
+master_degree_2012_ar.pdf,14,ocr,16,10,118,116,17 1 1 2 3 4,7 0 0 0 151 5 5 5 0115 586 011314106 105 01 01 01 02 02 5600 15 15 500005 03 04 006 ١51 011314100 021 500
+master_degree_2012_ar.pdf,15,ocr,15,15,93,88,,2 2 0
+master_degree_2012_ar.pdf,16,ocr,3,3,49,47,,
+master_degree_2012_ar.pdf,17,ocr,15,15,61,61,,
+phd_degree_2012_ar.pdf,1,ocr,0,0,0,0,,
+phd_degree_2012_ar.pdf,2,ocr,27,27,129,120,,1 2 2 2 5 5 52311 1١
+phd_degree_2012_ar.pdf,3,ocr,26,24,157,149,10 11,1 ١ ١ ٠ 104 0 5
+phd_degree_2012_ar.pdf,4,ocr,8,8,116,112,,13 22
+phd_degree_2012_ar.pdf,5,ocr,23,23,111,100,,22 22 0
+phd_degree_2012_ar.pdf,6,ocr,35,31,86,79,2 2 75 75,3 3 5 25
+phd_degree_2012_ar.pdf,7,ocr,34,29,134,125,3 3 00 60 11,0 760 7 117
+phd_degree_2012_ar.pdf,8,ocr,29,25,194,183,11 11 20 20,44 90 7 13 720 720
+phd_degree_2012_ar.pdf,9,ocr,26,24,176,167,4 20,1 1 1 1 1 720 0 ١ 1١
+phd_degree_2012_ar.pdf,10,ocr,26,25,195,180,5,0 0 7 7 1
+phd_degree_2012_ar.pdf,11,ocr,16,15,144,130,8,01 5 5 5 560115 113 100 3 1 0 2 80
+phd_degree_2012_ar.pdf,12,ocr,107,107,100,97,,3 3 0011 130000 0010

@@ -1,0 +1,25 @@
+﻿id,question,language,answerable,reference_answer,doc_id,evidence
+t01,ما الحد الأعلى للساعات التي يدرسها طالب البكالوريوس في الفصل العادي؟,ar,yes,18 ساعة معتمدة، و19 لدكتور الصيدلة.,bachelor_degree_2017_ar,"يكون الحد الأعلى للساعات المعتمدة التي
+يدرسها الطالب المسجل لنيل درجة البكالوريوس
+في الفصل الدراسي (18) ثماني عشرة ساعة
+معتمدة، باستثناء برنامج دكتور الصيدلة فيكون
+الحد الأعلى (19) ساعة معتمدة."
+t02,How long can a bachelor's student stay registered before exceeding the limit?,en,yes,"Seven academic years (eight in Engineering and Pharmacy, nine in PharmD).",bachelor_degree_2017_ar,"لا يجوز أن تزيد المدة التي يقضيها الطالب
+مسجلاً في الدراسة للحصول على درجة
+البكالوريوس على سبع سنوات دراسية، وفي
+كلية الهندسة والتكنولوجيا والصيدلة على ثماني
+سنوات، وفي برنامج دكتور الصيدلة على تسع
+سنوات."
+t03,هل يحق للطالب المحال إلى التحقيق أن ينسحب من الدراسة؟,ar,yes,لا، ليس قبل انتهاء التحقيق.,discipline_system_1999_ar,لا يحق للطالب المحال إلى التحقيق أن ينسحب من الدراسة قبل انتهاء التحقيق معه.
+t04,How long do investigation committees have to decide a disciplinary case?,en,yes,No more than 30 days from referral; the university president may extend it.,discipline_system_1999_ar,"على لجان التحقيق ومجلس التأديب البت في القضايا المحالة إليها خلال مدة لا تتجاوز
+ثلاثين يوماً من تاريخ إحالتها من الجهات المختصة، ولرئيس الجامعة تمديدها أن
+اقتضت الظروف ذلك"
+t05,متى تتوقف المنحة عن الطالب المتميز؟,ar,yes,إذا انخفض معدله التراكمي عن 3.65 في أي فصل خلال مدة المنحة.,scholarships_outstanding_ar,توُقف المنحة عن الطالب إذا انخفض معدله التراكمي عن (65ر3) نقطة في أي فصل دراسي خلال مدة المنحة.
+t06,Is medical insurance compulsory for students?,en,yes,"Yes, for all students registered for any degree or certificate.",medical_insurance_2005_ar,"الاشتراك في التأمين الطبي
+إجباري لجميع طلبة الجامعة المسجلين فيها لنيل أي درجة أو شهادة علمية."
+t07,ما المعدل المطلوب للانتقال إلى برنامج ماجستير آخر؟,ar,yes,ألا يقل المعدل التراكمي عن 3.00 من 4.00، مع استيفاء شروط القبول وتوافر مقعد.,master_degree_2012_ar,"يجوز انتقال الطالب من برنامج إلى برنامج آخر في الجامعة، أو من برنامج مماثل من جامعة أخرى،
+في حال استيفائه شروط القبول في البرنامج الذي يرغب في الانتقال إليه، وتوافر مقعد شاغر له، على أن لا يقل معدله
+التراكمي عن (3.00 من 4.00) نقاط أو ما يعادلها."
+t08,Do researchers have to disclose AI use in research funding proposals?,en,yes,"Yes, to the Deanship of Scientific Research, for any part of a proposal submitted for funding.",ai_tools_2025_ar,يجب على الباحث الإفصاح لعمادة البحث العلمي عن استخدام أدوات الذكاء الاصطناعي في إنتاج أي جزء من المقترح البحثي المقدم للعمادة للحصول على التمويل.
+t09,ما أوقات عمل الكافتيريا في الجامعة؟,ar,no,,,
+t10,How much does an official transcript cost?,en,no,,,

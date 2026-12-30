@@ -1,0 +1,17 @@
+# Only what Phase 1 and the tests need. Each later feature adds and pins its own
+# packages when it first uses them, so every version here has really been run.
+httpx==0.29.0
+pymupdf==2.3
+pytest==9.2.0
+python-dotenv==1.2.4
+PyYAML==6.0.5
+tokenizers==0.23.3  # not 1.x: transformers 5.27.1, needed from S05, requires <0.24
+
+# PyPI has only a CPU build of torch for Windows. This index has the build for the GPU.
+--extra-index-url https://download.pytorch.org/whl/cu132
+torch==2.16.0+cu132
+transformers==5.27.1
+sentence-transformers==6.3.0
+chromadb==1.5.9
+
+streamlit==1.69.0

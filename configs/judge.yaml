@@ -1,0 +1,9 @@
+# The judge that scores the answers of experiment C. It must not be from the generator's provider.
+
+provider: groq  # must match JUDGE_PROVIDER in .env
+model: openai/gpt-oss-120b  # one model for the whole run; a reply from another one is an error
+reasoning_effort: medium  # low, medium or high
+temperature: 0.0  # to make verdicts as repeatable as possible
+seed: 7  # Groq does not promise the same reply each time, also with a seed
+max_completion_tokens: 3000  # includes the reasoning
+requests_per_minute: 9  # the limit is 10; changes the speed, not the verdicts

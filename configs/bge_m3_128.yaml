@@ -1,0 +1,20 @@
+# BGE-M3 with chunks of 128 tokens. One file like this describes one experiment.
+
+chunk_size: 128  # 128, 256 or 480, counted with the BGE-M3 tokenizer
+
+embedding:
+  model: BAAI/bge-m3
+  revision: 5617a9f61b028005a4858fdac845db406aefb181  # a fixed version, so results can be repeated
+  # The model card says that BGE-M3 needs no instruction for queries. See docs/decisions.md (S05).
+  query_prefix: ""
+  passage_prefix: ""
+  batch_size: 8  # changes speed and memory, not which text is embedded
+
+generation:
+  provider: gemini  # must match GENERATOR_PROVIDER in .env
+  model: gemini-3.5-flash-lite  # a stable version, not an alias such as gemini-flash-latest
+  # There is no temperature: Google ignores it for this model. See docs/decisions.md (S07).
+  thinking_level: low  # low, medium or high
+  top_k: 5  # chunks in the prompt; not tuned yet
+  max_output_tokens: 4096  # includes the thinking
+  requests_per_minute: 14  # our free limit is 15; changes speed, not the answers

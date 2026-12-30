@@ -1,0 +1,53 @@
+# How raw documents become the frozen text in data/clean (S03).
+# "wrong" must appear exactly once on its page, or the build stops.
+# TXT files count as page 1.
+
+normalization: NFC
+
+# The PDFs were printed from a web page, and a page break often cuts a line in two.
+# The PDF then holds the line twice: whole on one page and damaged on the other.
+# These pages lose their damaged (or repeated) first or last line.
+cut_lines:
+  bachelor_degree_2017_ar:
+    first: [9, 10, 20, 22, 23, 29]
+    last: [2, 5, 7, 10, 11, 13, 14, 18, 25, 27]
+  phd_degree_2012_ar:
+    last: [2, 3, 5, 7, 8, 9, 10, 11]
+
+# The footer of the website: not part of the regulation, and it names a person.
+# Everything from this text to the end of the page is removed.
+website_footer: اقسام العاملون في الجامعة
+
+corrections:
+  bachelor_degree_2017_ar:
+    - {page: 4, wrong: "أساسيات اللغة 3\nالإنجليزية", right: "أساسيات اللغة الإنجليزية 3", why: table cell on two lines}
+    - {page: 4, wrong: "وهي:-\nالساعات", right: "وهي:-", why: table header cut by the page break; it is complete on page 5}
+    - {page: 5, wrong: "رقم المادة اسم المادة المعتمدة\nالمعتمدة", right: "رقم المادة اسم المادة الساعات المعتمدة", why: table header cut by the page break}
+    - {page: 5, wrong: "صفر\nساعة", right: "صفر ساعة", why: table cell on two lines}
+    - {page: 5, wrong: "الساعات\nرقم المادة اسم المادة\nالمعتمدة", right: "رقم المادة اسم المادة الساعات المعتمدة", why: table cell on two lines}
+    - {page: 5, wrong: "الساعات\nالمعتمدة\n1000102", right: "الساعات المعتمدة\n1000102", why: table cell on two lines}
+    - {page: 5, wrong: "الساعات\nالمعتمدة\n1600101", right: "الساعات المعتمدة\n1600101", why: table cell on two lines}
+    - {page: 11, wrong: "180،120", right: "120،180", why: list of numbers read in the wrong direction}
+    - {page: 16, wrong: "2.50 -2.99", right: "2.50-2.99", why: wrong space in a number range}
+    - {page: 16, wrong: "2.00 -2.49", right: "2.00-2.49", why: wrong space in a number range}
+    - {page: 21, wrong: "لإثباتذلك", right: "لإثبات ذلك", why: spaces lost where the page break cuts the line}
+    - {page: 27, wrong: "( 50%\n)من", right: "(50%) من", why: bracket moved to the next line}
+    - {page: 27, wrong: "و(\n28/ب )", right: "و(28/ب)", why: bracket split over two lines}
+    - {page: 28, wrong: "ج–يجوزلعميدالكليةالتييتبعهاالطالببناءعلىتنسيبمدير", right: "ج– يجوز لعميد الكلية التي يتبعها الطالب بناء على تنسيب مدير", why: spaces lost where the page break cuts the line}
+    - {page: 30, wrong: "تار\uFFFDخ", right: "تاريخ", why: letter the PDF cannot decode}
+  master_degree_2012_ar:
+    - {page: 3, wrong: "المادة (9) (3)", right: "المادة (9)(3)", why: raised note number}
+    - {page: 3, wrong: "الآتي:\n-", right: "الآتي:-", why: dash moved to the next line}
+    - {page: 9, wrong: "64،3", right: "3,64", why: decimal written with an Arabic comma}
+    - {page: 14, wrong: "المادة (45)(9) (17)", right: "المادة (45)(9)(17)", why: raised note numbers}
+    - {page: 14, wrong: "أوQ1,Q2(Scopus))", right: "أو Scopus(Q1,Q2))", why: brackets around a Latin word}
+    - {page: 14, wrong: "( Q1,Q2,Q3,Q4, ISI(Scopus)", right: "( Scopus(Q1,Q2,Q3,Q4, ISI)", why: brackets around a Latin word}
+  phd_degree_2012_ar:
+    - {page: 12, wrong: "عدلت باضافة الفقرة (ج) اليها بقرار مجلس العمداء رقم (297/2020) تاريخ 6/4/2020.(10)", right: "(10) عدلت باضافة الفقرة (ج) اليها بقرار مجلس العمداء رقم (297/2020) تاريخ 6/4/2020.", why: note number moved to the end of its line}
+  # Mistakes on the university website, corrected with the owner's confirmation (2026-12-27).
+  scholarships_outstanding_ar:
+    - {page: 1, wrong: "أكبرمن", right: "أكبر من", why: a hidden character was the only thing between the words}
+    - {page: 1, wrong: "24/7/20025", right: "24/7/2025 [في الوثيقة الأصلية: 24/7/20025]", why: source error confirmed by the owner; the note shows the original}
+  discipline_system_1999_ar:
+    - {page: 1, wrong: "\n9):-", right: "\nالمادة (19):- [في الوثيقة الأصلية: 9):-]", why: source error confirmed by the owner; the note shows the original}
+    - {page: 1, wrong: "\nأ - تحفظ قرارات فرض", right: "\nالمادة (10):- [عنوان أضفناه، وهو غير موجود في الوثيقة الأصلية]\nأ - تحفظ قرارات فرض", why: heading missing on the website; added with a visible note at the owner's request}

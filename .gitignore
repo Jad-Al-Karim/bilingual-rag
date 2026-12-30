@@ -1,0 +1,44 @@
+# Secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Notes and documents kept on this computer.
+# The screenshots stay, because README.md shows them.
+docs/*
+!docs/screenshots/
+CLAUDE.md
+CLAUDE.local.md
+*notes*.md
+*notes*.txt
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Rebuilt from data/clean and configs
+chroma/
+cache/
+models/
+
+# Personal tool settings
+.claude/
+.vscode/
+.idea/
+
+# Temporary and system files
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,16 @@
+# The S02 choices. The evidence is in docs/decisions.md (S02).
+# Since S03 the clean text is built with configs/cleaning.yaml, which reads PDFs by
+# letter position. These settings are kept for the OCR comparison.
+
+# Used for every PDF page that is not listed under pymupdf_pages.
+ocr:
+  language: ara      # ara+eng reads more numbers but turns Arabic words into Latin letters
+  dpi: 200           # 300 and 400 lost short lines
+  page_layout: 4     # Tesseract --psm 4: one column of text with mixed sizes
+
+# Pages filled by tables. PyMuPDF reads their numbers correctly and OCR does not.
+pymupdf_pages:
+  bachelor_degree_2017_ar.pdf: [5, 16]
+
+# NFC, NFKC or none
+normalization: NFC

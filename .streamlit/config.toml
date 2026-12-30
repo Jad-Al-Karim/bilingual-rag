@@ -1,0 +1,10 @@
+[server]
+address = "localhost"  # only this computer can open the app, because every question uses our LLM quota
+headless = true  # do not ask for an e-mail address at the first start
+fileWatcherType = "none"  # it scans every module of transformers; restart the app after a code change
+
+[browser]
+gatherUsageStats = false  # send no usage data to Streamlit
+
+[client]
+toolbarMode = "minimal"  # no "Deploy" button; S20 decides how the app is deployed

@@ -1,0 +1,5 @@
+# Git on Windows can rewrite line endings. That would shift every character
+# position and break the checksums of our frozen text, so data is never converted.
+data/** -text
+eval/** -text
+*.sh text eol=lf

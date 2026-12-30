@@ -1,0 +1,35 @@
+# The English stopwords of Apache Lucene 10.3.2 (EnglishAnalyzer.java), under the Apache License 2.0.
+# https://github.com/apache/lucene/tree/releases/lucene/10.3.2
+a
+an
+and
+are
+as
+at
+be
+but
+by
+for
+if
+in
+into
+is
+it
+no
+not
+of
+on
+or
+such
+that
+the
+their
+then
+there
+these
+they
+this
+to
+was
+will
+with

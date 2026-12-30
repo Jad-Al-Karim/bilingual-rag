@@ -51,7 +51,11 @@ def test_dependencies_come_earlier_in_the_list(features):
 
 
 def test_sessions_doc_names_every_feature(features):
-    text = (ROOT / "docs" / "sessions.md").read_text(encoding="utf-8")
+    """The sessions document is private, so a copy from GitHub does not have it."""
+    path = ROOT / "docs" / "sessions.md"
+    if not path.exists():
+        pytest.skip("docs/sessions.md is private and not in this copy")
+    text = path.read_text(encoding="utf-8")
     mentioned = set(re.findall(r"Feature (S\d\d):|Your task (H\d):", text))
     assert {a or b for a, b in mentioned} == {feature["id"] for feature in features}
 
